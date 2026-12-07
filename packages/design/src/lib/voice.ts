@@ -18,5 +18,12 @@ export const voice = {
 		empty: 'No conflicts. Every merge decision is recorded and reproducible.',
 		ingestDone: 'Merged. Each chunk has a stable ID and a content hash.',
 		notFound: 'No such fixture. Check the conformance corpus for the current set.'
+	},
+	galtzo: {
+		tagline: 'Open source built to last.',
+		support: 'Ruby gems, YARD plugins, and practical developer tooling with clear docs and steady maintenance.',
+		empty: 'Nothing to show yet.',
+		ingestDone: 'Updated cleanly.',
+		notFound: 'That page or project could not be found.'
 	}
 } as const;

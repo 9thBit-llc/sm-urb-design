@@ -28,10 +28,12 @@
       "svelte": "./dist/index.js",
       "default": "./dist/index.js"
     },
+    "./galtzo-header/*": "./dist/galtzo-header/*",
     "./styles/*": "./src/styles/*"
   },
   "scripts": {
-    "build": "pnpm build:themes && svelte-package -i src/lib -o dist",
+    "build": "pnpm build:themes && svelte-package -i src/lib -o dist && pnpm build:galtzo-header",
+    "build:galtzo-header": "node scripts/build-galtzo-header.mjs",
     "build:themes": "node scripts/generate-themes.mjs",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "prepack": "pnpm build",
