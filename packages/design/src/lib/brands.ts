@@ -1,7 +1,7 @@
 // Per-brand identity: the only data a site needs to pick its flavor.
 // Components read this for names and voice; colors and shape come from the theme CSS.
 
-export type BrandId = 'urb' | 'sm';
+export type BrandId = 'urb' | 'sm' | 'galtzo';
 
 export interface Brand {
 	id: BrandId;
@@ -32,5 +32,13 @@ export const brands: Record<BrandId, Brand> = {
 		tagline: 'Merge the structure. Keep the meaning.',
 		blurb: 'Deterministic structural merge and canonical ingestion, with reviewable conflicts.',
 		theme: 'sm'
+	},
+	galtzo: {
+		id: 'galtzo',
+		name: 'Galtzo FLOSS',
+		mark: 'GF',
+		tagline: 'Open source built to last.',
+		blurb: 'Ruby gems, developer tools, and open-source libraries by Peter Boling.',
+		theme: 'galtzo'
 	}
 };

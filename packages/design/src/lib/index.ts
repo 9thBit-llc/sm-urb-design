@@ -1,5 +1,7 @@
 export { brands } from './brands.js';
 export type { Brand, BrandId } from './brands.js';
+export { renderGaltzoHeader, renderGaltzoThemeBootstrap } from './galtzo-header.js';
+export type { GaltzoHeaderOptions, GaltzoNavItem } from './galtzo-header.js';
 export { voice } from './voice.js';
 export * from './icons.js';
 export { default as Button } from './components/Button.svelte';

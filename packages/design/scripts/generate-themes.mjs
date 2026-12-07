@@ -161,6 +161,26 @@ const themes = [
     headingTracking: "-0.03em",
     shadow: "0 1px 0 0 var(--color-surface-300)",
   },
+  {
+    id: "galtzo",
+    title: "Galtzo FLOSS theme: warm burnt orange and crisp cyan.",
+    summary: "Derived from galtzo.com and the pboling profile palette, sharing semantic tokens and focus styles with SM/URB.",
+    primary: { label: "Primary: Galtzo burnt orange", hue: 40, peak: 0.17 },
+    secondary: { label: "Secondary: neon cyan accent", hue: 205, peak: 0.14 },
+    tertiary: { label: "Tertiary: warm amber focus", hue: 75, peak: 0.16 },
+    surface: SURFACE_PAPER,
+    radius: { base: "0.35rem", container: "0.5rem" },
+    fonts: {
+      body: '"Inter Variable", ui-sans-serif, system-ui, sans-serif',
+      display: '"Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif',
+      pixel: '"JetBrains Mono Variable", ui-monospace, monospace',
+      mono: '"JetBrains Mono Variable", ui-monospace, monospace',
+    },
+    eyebrow: { light: "var(--color-primary-700)", dark: "var(--color-secondary-300)" },
+    headingWeight: "700",
+    headingTracking: "-0.02em",
+    shadow: "0 1px 0 0 var(--color-surface-300)",
+  },
 ];
 
 for (const theme of themes) {
