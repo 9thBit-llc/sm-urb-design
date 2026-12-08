@@ -1,5 +1,6 @@
 // Build-time HTML renderer for the shared Galtzo header.
 // Ships ordinary <a> links, system colors, a visible System / Light / Dark control,
+// a menu button that collapses nav and theme controls on narrow screens,
 // and an optional compact board slot for Bridgetown (galtzo.com, peterboling.com)
 // and YARD (yard-galtzo) consumers without requiring a Svelte runtime.
 
@@ -18,6 +19,13 @@ export interface GaltzoHeaderOptions {
 	boardHtml?: string;
 	themeStorageKey?: string;
 }
+
+const MENU_ICON =
+	'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">' +
+	'<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+	'<path class="galtzo-header-icon-open" d="M4 7h16M4 12h16M4 17h16"/>' +
+	'<path class="galtzo-header-icon-close" d="M6 6l12 12M18 6L6 18"/>' +
+	'</g></svg>';
 
 function escapeHtml(value: string): string {
 	return value
@@ -61,17 +69,21 @@ export function renderGaltzoHeader(options: GaltzoHeaderOptions): string {
 	return [
 		'<header class="galtzo-header" role="banner">',
 		'<div class="galtzo-header-inner galtzo-header-bar">',
-		'<div class="galtzo-header-brand-group">',
 		`<a class="galtzo-header-wordmark" href="${escapeHtml(homeHref)}" aria-label="${escapeHtml(wordmark)} home">`,
 		`<span class="galtzo-header-mark" aria-hidden="true">${escapeHtml(mark)}</span>`,
 		`<span class="galtzo-header-title">${escapeHtml(wordmark)}</span>`,
 		'</a>',
+		// Shown on narrow screens once galtzo-header.js has wired it up.
+		'<button type="button" class="galtzo-header-menu-toggle" aria-expanded="false" aria-controls="galtzo-header-menu" aria-label="Menu">',
+		MENU_ICON,
+		'</button>',
+		'<div class="galtzo-header-menu" id="galtzo-header-menu">',
 		`<nav class="galtzo-header-nav" aria-label="Primary navigation">${navLinks}</nav>`,
-		'</div>',
 		'<div class="galtzo-header-theme-switch" role="group" aria-label="Color theme">',
 		'<button type="button" class="galtzo-header-theme-btn is-active" data-galtzo-theme-choice="system" aria-pressed="true">System</button>',
 		'<button type="button" class="galtzo-header-theme-btn" data-galtzo-theme-choice="light" aria-pressed="false">Light</button>',
 		'<button type="button" class="galtzo-header-theme-btn" data-galtzo-theme-choice="dark" aria-pressed="false">Dark</button>',
+		'</div>',
 		'</div>',
 		'</div>',
 		boardSlot,

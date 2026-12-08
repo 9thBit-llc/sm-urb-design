@@ -39,6 +39,28 @@ test('renderGaltzoHeader outputs ordinary links, active state, theme controls, a
 	assert.match(html, /<div id="board">Top 24<\/div>/);
 });
 
+test('renderGaltzoHeader wraps nav and theme controls in a menu the toggle controls', () => {
+	const html = renderGaltzoHeader({ nav: [{ label: 'Projects', href: '/' }] });
+
+	assert.match(
+		html,
+		/<button type="button" class="galtzo-header-menu-toggle" aria-expanded="false" aria-controls="galtzo-header-menu" aria-label="Menu">/
+	);
+	assert.match(
+		html,
+		/<div class="galtzo-header-menu" id="galtzo-header-menu"><nav class="galtzo-header-nav"[^>]*>.*<\/nav><div class="galtzo-header-theme-switch"/
+	);
+});
+
+test('standalone galtzo-header script collapses the menu only once it can open it', () => {
+	const dir = join(pkgDir, 'dist', 'galtzo-header');
+	const css = readFileSync(join(dir, 'galtzo-header.css'), 'utf8');
+	const js = readFileSync(join(dir, 'galtzo-header.js'), 'utf8');
+	assert.match(css, /\.galtzo-header\.has-menu-toggle \.galtzo-header-menu \{\s*display: none;/);
+	assert.match(js, /classList\.add\("has-menu-toggle"\)/);
+	assert.match(js, /aria-expanded/);
+});
+
 test('renderGaltzoThemeBootstrap initializes data-theme before paint', () => {
 	const script = renderGaltzoThemeBootstrap();
 	assert.match(script, /localStorage\.getItem\("theme"\)/);
